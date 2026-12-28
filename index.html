@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteD · Dubai Marina</title><link rel="icon" href="routed.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><img class="route-logo" width="44" height="44" src="routed.svg" alt=""><b>RouteD</b><button id="uvNow" aria-haspopup="dialog">☀ UV now · …</button></header>
+<main><aside>
+<div class="eyebrow">Walking planner</div><h1>Find the shade.</h1>
+<button id="weather" aria-haspopup="dialog">
+<span class="wxhead">Departure · <span id="when"></span><b>Hourly ↗</b></span>
+<span class="reading"><strong id="uv">UV index · …</strong><span id="scale" aria-hidden="true"></span></span>
+<span id="conditions">Loading Dubai Marina forecast…</span>
+<span id="notice"></span></button>
+<button type="button" id="locate" aria-pressed="false" aria-describedby="locationStatus">
+<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
+<span id="locateLabel">Use my live location</span></button>
+<div id="locationStatus" role="status"></div>
+<div class="stops"><label>From<select id="from"></select></label><button id="swap" aria-label="Swap endpoints">⇅</button><label>To<select id="to"></select></label></div>
+<p id="hint" role="status">Tap the map to set a new start point.</p>
+<label class="limit" for="budget">Extra walking time <output id="allow"></output></label>
+<input id="budget" type="range" min="0" max="10" value="5">
+<div class="key"><span>Along each walk</span><i></i>Sun<i></i><span id="darkLabel">Shade</span></div>
+<section id="results" aria-live="polite"></section>
+<button id="spot" aria-pressed="false"></button>
+<div id="saving"></div>
+<button id="opt">Find best time in the next hour →</button>
+<p id="slot" role="status"></p>
+<small>Estimates only. Shade doesn’t guarantee a safe walk. Check crossings, access and local heat conditions.</small>
+</aside>
+<article><canvas id="map" aria-label="Map of Dubai Marina. Select places using From and To or tap two points."></canvas>
+<div class="legend"><label><input type="checkbox" id="layer" checked> Building shadows</label></div>
+<div class="tools"><button id="more" aria-label="Zoom in">+</button><button id="less" aria-label="Zoom out">−</button><button id="fit" title="Fit routes" aria-label="Fit routes">⌖</button></div>
+<div class="clock"><div><strong id="hour"></strong> <span>Dubai time</span><button type="button" id="now" aria-pressed="true" title="Follow current Dubai time">Now</button><input id="date" aria-label="Date" type="date" min="2020-01-01" max="2040-12-31"></div>
+<input type="range" id="time" min="0" max="1439" step="1" aria-label="Departure time">
+<div class="ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:59</span></div></div>
+<a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a>
+</article></main>
+<dialog id="forecast">
+<form method="dialog"><button>Close</button></form>
+<h2>Dubai Marina weather</h2>
+<p id="current"></p>
+<div class="wxnav"><strong id="dayLabel"></strong><button id="today">Today</button></div>
+<p id="dayNote"></p><div id="hours"></div>
+<p>The ring marks the nearest whole UV index on a scale from 0 to 11+. Purple marks the top of the scale. The UV index is the outdoor forecast for the area. Route cards show the index at departure and arrival, interpolated between hourly forecasts. The model does not measure personal UV dose or reduce the index under buildings.</p>
+<div class="wxnav"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo</a><button id="retry">Refresh</button></div>
+<small id="stamp"></small>
+</dialog>
+<script src="map.js"></script><script src="engine.js"></script><script src="weather.js"></script><script src="app.js"></script></body></html>
